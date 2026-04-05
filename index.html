@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather Forecast</title>
+    <meta name="description" content="Check the current weather and forecast for any city and country around the world.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for weather icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <main class="container">
+        <header>
+            <h1><i class="fa-solid fa-cloud-sun-rain"></i> Atmos Forecast</h1>
+            <p>Discover real-time weather globally</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <i class="fa-solid fa-location-dot search-icon"></i>
+                <input type="text" id="city-input" placeholder="Enter city name (e.g., Tokyo, Japan)..." autocomplete="off">
+                <button id="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <ul id="search-results" class="search-results hidden"></ul>
+        </section>
+
+        <section id="weather-display" class="weather-display hidden">
+            <div class="weather-card glassmorphism">
+                <div class="location-header">
+                    <h2 id="location-name">City, Country</h2>
+                    <p id="current-date">Day, Date</p>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temperature-box">
+                        <span id="temperature">--</span><span class="unit">°C</span>
+                    </div>
+                    <div class="weather-icon-box">
+                        <i id="weather-icon" class="fa-solid fa-cloud"></i>
+                        <p id="weather-condition">Condition</p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <div class="detail-info">
+                            <span class="label">Wind Speed</span>
+                            <span id="wind-speed" class="value">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div class="detail-info">
+                            <span class="label">Humidity</span>
+                            <span id="humidity" class="value">-- %</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-temperature-three-quarters"></i>
+                        <div class="detail-info">
+                            <span class="label">Feels Like</span>
+                            <span id="feels-like" class="value">-- °C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p id="error-text">Could not find weather data. Please try again.</p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
